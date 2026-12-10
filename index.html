@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Moss Whispering 🌿</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts for a playful, rounded look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <div class="logo-badge">🌿 Moss Whisperer Pro</div>
+            <h1>The Cozy World of <span class="highlight">Moss Whispering</span> & Terrarium Crafting!</h1>
+            <p class="subtitle">Who knew dirt, glass, and tiny green fluffballs could bring so much joy? Welcome to my miniature jungle world!</p>
+            
+            <!-- Interactive Moss Pet -->
+            <div class="moss-pet-card">
+                <div class="moss-pet-avatar" id="mossPet">🟢</div>
+                <div class="moss-pet-status">
+                    <h3>Meet <span id="petName">Sprout</span>!</h3>
+                    <p>Mood: <span id="petMood" class="mood-tag happy">Super Plump & Hydrated</span></p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="hydrationBar" style="width: 80%;"></div>
+                    </div>
+                    <p class="small-text">Hydration Level: <span id="hydrationText">80%</span></p>
+                </div>
+                <button class="btn btn-spritz" id="spritzBtn">💦 Spritz Sprout!</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- About Section -->
+        <section class="card intro-section">
+            <h2>Why Moss? (Besides being incredibly soft)</h2>
+            <p>Some people talk to plants. I whisper to moss. It doesn't talk back, but it looks exceptionally cozy while listening. Creating terrariums is like being the absolute ruler of a tiny, humid, green kingdom. You get to decide where the pebbles go, which moss gets the premium real estate, and which plastic dinosaur guards the gates!</p>
+            <div class="hobby-stats">
+                <div class="stat-box">
+                    <span class="stat-num">14</span>
+                    <span class="stat-label">Terrariums Built</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">100%</span>
+                    <span class="stat-label">Moss Happiness</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">3</span>
+                    <span class="stat-label">Secret Whispering Techniques</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section class="card schedule-section">
+            <h2>📅 My Weekly Moss Care Schedule</h2>
+            <p class="section-intro">Keeping a miniature ecosystem thriving takes a perfect blend of science, love, and regular misting. Here is how my week looks:</p>
+            
+            <div class="schedule-grid">
+                <div class="schedule-item">
+                    <div class="day-badge mon">Mon</div>
+                    <div class="schedule-content">
+                        <h4>Mist-ical Monday</h4>
+                        <p>A gentle morning misting for all open terrariums. Check for any rogue mold trying to crash the party.</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="day-badge wed">Wed</div>
+                    <div class="schedule-content">
+                        <h4>Turn-Around Wednesday</h4>
+                        <p>Rotate all glass jars 180 degrees so every little moss patch gets its fair share of indirect sunlight. No favoritism here!</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="day-badge fri">Fri</div>
+                    <div class="schedule-content">
+                        <h4>The Friday Whisper</h4>
+                        <p>Spend 5 minutes telling the moss how beautiful, green, and velvety it is. Positive reinforcement works wonders!</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="day-badge sun">Sun</div>
+                    <div class="schedule-content">
+                        <h4>Sourcing & Styling Sunday</h4>
+                        <p>Hunt for cool rocks, twigs, or tiny toy figures in the park. Time to design a new miniature landscape!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz Section -->
+        <section class="card quiz-section">
+            <h2>🧠 Mini Quiz: Which Moss Are You?</h2>
+            <p class="section-intro">Answer these 3 quick questions to discover your true inner forest fluff!</p>
+            
+            <div id="quizContainer">
+                <div class="quiz-step active" id="step1">
+                    <p class="quiz-question">1. What is your ideal weekend vibe?</p>
+                    <div class="quiz-options">
+                        <button class="btn-option" onclick="selectOption(1, 'A')">😴 Sleeping in a damp, shady spot</button>
+                        <button class="btn-option" onclick="selectOption(1, 'B')">☀️ Sunbathing on a warm rock</button>
+                        <button class="btn-option" onclick="selectOption(1, 'C')">🧗 Climbing up a tall brick wall</button>
+                    </div>
+                </div>
+
+                <div class="quiz-step" id="step2">
+                    <p class="quiz-question">2. How do you handle stressful situations?</p>
+                    <div class="quiz-options">
+                        <button class="btn-option" onclick="selectOption(2, 'A')">💧 Absorb everything and stay cool</button>
+                        <button class="btn-option" onclick="selectOption(2, 'B')">🛡️ Curl up into a tight, protective ball</button>
+                        <button class="btn-option" onclick="selectOption(2, 'C')">🌱 Just keep spreading and growing anyway</button>
+                    </div>
+                </div>
+
+                <div class="quiz-step" id="step3">
+                    <p class="quiz-question">3. Pick your favorite companion:</p>
+                    <div class="quiz-options">
+                        <button class="btn-option" onclick="selectOption(3, 'A')">🐌 A slow, friendly garden snail</button>
+                        <button class="btn-option" onclick="selectOption(3, 'B')">🐞 A shiny, stylish ladybug</button>
+                        <button class="btn-option" onclick="selectOption(3, 'C')">🦖 A tiny plastic Tyrannosaurus Rex</button>
+                    </div>
+                </div>
+
+                <div class="quiz-result" id="quizResult">
+                    <h3>You are... <span id="resultTitle" class="highlight">Sphagnum Moss!</span></h3>
+                    <p id="resultDesc">You are incredibly resilient, hold onto water like a champ, and love a cozy, damp environment. Everyone loves having you around!</p>
+                    <button class="btn btn-secondary" onclick="resetQuiz()">Take Quiz Again 🔄</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="card gallery-section">
+            <h2>My Favorite Creations</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/terrarium1/400/300" alt="A lush closed jar terrarium with moss and a miniature dinosaur" class="gallery-img">
+                    <div class="gallery-caption">
+                        <h4>The Jurassic Jar 🦖</h4>
+                        <p>Features cushion moss, a shiny quartz stone, and a tiny plastic T-Rex who thinks he's the king of the jungle.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/terrarium2/400/300" alt="A light bulb shaped terrarium with delicate green moss" class="gallery-img">
+                    <div class="gallery-caption">
+                        <h4>The Bright Idea 💡</h4>
+                        <p>An upcycled lightbulb filled with delicate sheet moss and white river pebbles. Extremely cozy!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Made with 💚, water droplets, and plenty of patience.</p>
+            <p class="small-text">Press <strong>Publish</strong> to share your own cozy hobby page with the world!</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

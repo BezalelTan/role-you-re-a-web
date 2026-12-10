@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Moss Whispering 🌿</title>
+    <style>/* Base Styles & Theme Variables */
+:root {
+    --primary-color: #2d6a4f;
+    --primary-light: #d8f3dc;
+    --accent-color: #52b788;
+    --accent-bright: #74c69d;
+    --dark-green: #1b4332;
+    --bg-color: #f4f9f4;
+    --card-bg: #ffffff;
+    --text-color: #2c3e35;
+    --text-muted: #5c7165;
+    --border-radius: 20px;
+    --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding-bottom: 40px;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--dark-green);
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, var(--primary-light) 0%, #e9f5ec 100%);
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    box-shadow: 0 8px 24px rgba(45, 106, 79, 0.08);
+    margin-bottom: 30px;
+}
+
+.logo-badge {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.highlight {
+    color: var(--primary-color);
+    position: relative;
+    display: inline-block;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background-color: rgba(82, 183, 136, 0.3);
+    z-index: -1;
+    border-radius: 4px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 25px auto;
+}
+
+/* Moss Pet Card */
+.moss-pet-card {
+    background: var(--card-bg);
+    border: 3px solid var(--primary-light);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    max-width: 450px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.moss-pet-avatar {
+    font-size: 4rem;
+    line-height: 1;
+    user-select: none;
+    transition: var(--transition);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.05); }
+}
+
+.moss-pet-status {
+    flex-grow: 1;
+}
+
+.moss-pet-status h3 {
+    margin-bottom: 4px;
+    font-size: 1.3rem;
+}
+
+.mood-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.mood-tag.happy {
+    background-color: #d8f3dc;
+    color: #1b4332;
+}
+
+.mood-tag.thirsty {
+    background-color: #ffe3e3;
+    color: #c92a2a;
+}
+
+.progress-bar-container {
+    background-color: #e9ecef;
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.progress-bar {
+    background-color: var(--accent-color);
+    height: 100%;
+    width: 80%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.small-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 16px rgba(45, 106, 79, 0.04);
+    border: 1px solid rgba(45, 106, 79, 0.05);
+}
+
+.card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-intro {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* Stats */
+.hobby-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.stat-box {
+    background-color: var(--primary-light);
+    padding: 15px 10px;
+    border-radius: 15px;
+    transition: var(--transition);
+}
+
+.stat-box:hover {
+    transform: translateY(-3px);
+}
+
+.stat-num {
+    display: block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--dark-green);
+    font-weight: 600;
+}
+
+/* Schedule Grid */
+.schedule-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background-color: #fafdfb;
+    padding: 15px;
+    border-radius: 15px;
+    border-left: 5px solid var(--accent-color);
+}
+
+.day-badge {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    min-width: 55px;
+    text-align: center;
+}
+
+.day-badge.mon { background-color: #e8f5e9; color: #2e7d32; }
+.day-badge.wed { background-color: #e3f2fd; color: #1565c0; }
+.day-badge.fri { background-color: #f3e5f5; color: #6a1b9a; }
+.day-badge.sun { background-color: #fff3e0; color: #ef6c00; }
+
+.schedule-content h4 {
+    margin-bottom: 3px;
+    font-size: 1.05rem;
+}
+
+.schedule-content p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Buttons */
+.btn {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-spritz {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.2);
+}
+
+.btn-spritz:hover {
+    background-color: var(--dark-green);
+    transform: scale(1.05);
+}
+
+.btn-spritz:active {
+    transform: scale(0.95);
+}
+
+.btn-secondary {
+    background-color: var(--primary-light);
+    color: var(--dark-green);
+    margin-top: 15px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-bright);
+    color: white;
+}
+
+/* Quiz Styles */
+.quiz-step {
+    display: none;
+}
+
+.quiz-step.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+.quiz-question {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--dark-green);
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-option {
+    background-color: #fafdfb;
+    border: 2px solid var(--primary-light);
+    border-radius: 12px;
+    padding: 12px 15px;
+    text-align: left;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-color);
+}
+
+.btn-option:hover {
+    background-color: var(--primary-light);
+    border-color: var(--accent-color);
+    transform: translateX(5px);
+}
+
+.quiz-result {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background-color: var(--primary-light);
+    border-radius: 15px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.quiz-result h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.gallery-item {
+    background-color: #fafdfb;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(45, 106, 79, 0.08);
+    transition: var(--transition);
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-caption {
+    padding: 15px;
+}
+
+.gallery-caption h4 {
+    margin-bottom: 5px;
+}
+
+.gallery-caption p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    .moss-pet-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    .hobby-stats {
+        grid-template-columns: 1fr;
+    }
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+    <!-- Google Fonts for a playful, rounded look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&amp;family=Quicksand:wght@400..700&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <div class="logo-badge">🌿 Moss Whisperer Pro</div>
+            <h1>The Cozy World of <span class="highlight">Moss Whispering</span> &amp; Terrarium Crafting!</h1>
+            <p class="subtitle">Who knew dirt, glass, and tiny green fluffballs could bring so much joy? Welcome to my miniature jungle world!</p>
+            
+            <!-- Interactive Moss Pet -->
+            <div class="moss-pet-card">
+                <div class="moss-pet-avatar" id="mossPet">🟢</div>
+                <div class="moss-pet-status">
+                    <h3>Meet <span id="petName">Sprout</span>!</h3>
+                    <p>Mood: <span id="petMood" class="mood-tag happy">Super Plump &amp; Hydrated</span></p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="hydrationBar" style="width: 80%;"></div>
+                    </div>
+                    <p class="small-text">Hydration Level: <span id="hydrationText">80%</span></p>
+                </div>
+                <button class="btn btn-spritz" id="spritzBtn">💦 Spritz Sprout!</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- About Section -->
+        <section class="card intro-section">
+            <h2>Why Moss? (Besides being incredibly soft)</h2>
+            <p>Some people talk to plants. I whisper to moss. It doesn't talk back, but it looks exceptionally cozy while listening. Creating terrariums is like being the absolute ruler of a tiny, humid, green kingdom. You get to decide where the pebbles go, which moss gets the premium real estate, and which plastic dinosaur guards the gates!</p>
+            <div class="hobby-stats">
+                <div class="stat-box">
+                    <span class="stat-num">14</span>
+                    <span class="stat-label">Terrariums Built</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">100%</span>
+                    <span class="stat-label">Moss Happiness</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">3</span>
+                    <span class="stat-label">Secret Whispering Techniques</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section class="card schedule-section">
+            <h2>📅 My Weekly Moss Care Schedule</h2>
+            <p class="section-intro">Keeping a miniature ecosystem thriving takes a perfect blend of science, love, and regular misting. Here is how my week looks:</p>
+            
+            <div class="schedule-grid">
+                <div class="schedule-item">
+                    <div class="day-badge mon">Mon</div>
+                    <div class="schedule-content">
+                        <h4>Mist-ical Monday</h4>
+                        <p>A gentle morning misting for all open terrariums. Check for any rogue mold trying to crash the party.</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="day-badge wed">Wed</div>
+                    <div class="schedule-content">
+                        <h4>Turn-Around Wednesday</h4>
+                        <p>Rotate all glass jars 180 degrees so every little moss patch gets its fair share of indirect sunlight. No favoritism here!</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="day-badge fri">Fri</div>
+                    <div class="schedule-content">
+                        <h4>The Friday Whisper</h4>
+                        <p>Spend 5 minutes telling the moss how beautiful, green, and velvety it is. Positive reinforcement works wonders!</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="day-badge sun">Sun</div>
+                    <div class="schedule-content">
+                        <h4>Sourcing &amp; Styling Sunday</h4>
+                        <p>Hunt for cool rocks, twigs, or tiny toy figures in the park. Time to design a new miniature landscape!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz Section -->
+        <section class="card quiz-section">
+            <h2>🧠 Mini Quiz: Which Moss Are You?</h2>
+            <p class="section-intro">Answer these 3 quick questions to discover your true inner forest fluff!</p>
+            
+            <div id="quizContainer">
+                <div class="quiz-step active" id="step1">
+                    <p class="quiz-question">1. What is your ideal weekend vibe?</p>
+                    <div class="quiz-options">
+                        <button class="btn-option" onclick="selectOption(1, 'A')">😴 Sleeping in a damp, shady spot</button>
+                        <button class="btn-option" onclick="selectOption(1, 'B')">☀️ Sunbathing on a warm rock</button>
+                        <button class="btn-option" onclick="selectOption(1, 'C')">🧗 Climbing up a tall brick wall</button>
+                    </div>
+                </div>
+
+                <div class="quiz-step" id="step2">
+                    <p class="quiz-question">2. How do you handle stressful situations?</p>
+                    <div class="quiz-options">
+                        <button class="btn-option" onclick="selectOption(2, 'A')">💧 Absorb everything and stay cool</button>
+                        <button class="btn-option" onclick="selectOption(2, 'B')">🛡️ Curl up into a tight, protective ball</button>
+                        <button class="btn-option" onclick="selectOption(2, 'C')">🌱 Just keep spreading and growing anyway</button>
+                    </div>
+                </div>
+
+                <div class="quiz-step" id="step3">
+                    <p class="quiz-question">3. Pick your favorite companion:</p>
+                    <div class="quiz-options">
+                        <button class="btn-option" onclick="selectOption(3, 'A')">🐌 A slow, friendly garden snail</button>
+                        <button class="btn-option" onclick="selectOption(3, 'B')">🐞 A shiny, stylish ladybug</button>
+                        <button class="btn-option" onclick="selectOption(3, 'C')">🦖 A tiny plastic Tyrannosaurus Rex</button>
+                    </div>
+                </div>
+
+                <div class="quiz-result" id="quizResult">
+                    <h3>You are... <span id="resultTitle" class="highlight">Sphagnum Moss!</span></h3>
+                    <p id="resultDesc">You are incredibly resilient, hold onto water like a champ, and love a cozy, damp environment. Everyone loves having you around!</p>
+                    <button class="btn btn-secondary" onclick="resetQuiz()">Take Quiz Again 🔄</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="card gallery-section">
+            <h2>My Favorite Creations</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/terrarium1/400/300" alt="A lush closed jar terrarium with moss and a miniature dinosaur" class="gallery-img">
+                    <div class="gallery-caption">
+                        <h4>The Jurassic Jar 🦖</h4>
+                        <p>Features cushion moss, a shiny quartz stone, and a tiny plastic T-Rex who thinks he's the king of the jungle.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/seed/terrarium2/400/300" alt="A light bulb shaped terrarium with delicate green moss" class="gallery-img">
+                    <div class="gallery-caption">
+                        <h4>The Bright Idea 💡</h4>
+                        <p>An upcycled lightbulb filled with delicate sheet moss and white river pebbles. Extremely cozy!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Made with 💚, water droplets, and plenty of patience.</p>
+            <p class="small-text">Press <strong>Publish</strong> to share your own cozy hobby page with the world!</p>
+        </div>
+    </footer>
+
+    <script>// Moss Pet Logic
+let hydration = 80;
+const hydrationBar = document.getElementById('hydrationBar');
+const hydrationText = document.getElementById('hydrationText');
+const petMood = document.getElementById('petMood');
+const mossPet = document.getElementById('mossPet');
+const spritzBtn = document.getElementById('spritzBtn');
+
+// Spritz button interaction
+spritzBtn.addEventListener('click', () => {
+    hydration = Math.min(100, hydration + 15);
+    updatePetStatus();
+    
+    // Playful bounce effect on click
+    mossPet.style.transform = 'scale(1.3) rotate(10deg)';
+    setTimeout(() => {
+        mossPet.style.transform = '';
+    }, 300);
+});
+
+// Slowly dry out the moss over time (every 4 seconds)
+setInterval(() => {
+    hydration = Math.max(0, hydration - 5);
+    updatePetStatus();
+}, 4000);
+
+function updatePetStatus() {
+    hydrationBar.style.width = `${hydration}%`;
+    hydrationText.textContent = `${hydration}%`;
+
+    if (hydration > 75) {
+        petMood.textContent = 'Super Plump & Hydrated';
+        petMood.className = 'mood-tag happy';
+        mossPet.textContent = '🟢';
+    } else if (hydration > 40) {
+        petMood.textContent = 'Feeling Cozy';
+        petMood.className = 'mood-tag happy';
+        mossPet.textContent = '🌿';
+    } else if (hydration > 15) {
+        petMood.textContent = 'A Bit Thirsty!';
+        petMood.className = 'mood-tag thirsty';
+        mossPet.textContent = '🤎';
+    } else {
+        petMood.textContent = 'Crunchy & Dry! Help!';
+        petMood.className = 'mood-tag thirsty';
+        mossPet.textContent = '🍂';
+    }
+}
+
+// Quiz Logic
+let currentStep = 1;
+let answers = { A: 0, B: 0, C: 0 };
+
+function selectOption(step, option) {
+    answers[option]++;
+    
+    // Hide current step
+    document.getElementById(`step${step}`).classList.remove('active');
+    
+    if (step < 3) {
+        currentStep++;
+        document.getElementById(`step${currentStep}`).classList.add('active');
+    } else {
+        showQuizResult();
+    }
+}
+
+function showQuizResult() {
+    const resultContainer = document.getElementById('quizResult');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultDesc = document.getElementById('resultDesc');
+    
+    // Determine result based on highest score
+    let maxOption = 'A';
+    if (answers.B > answers.A && answers.B >= answers.C) maxOption = 'B';
+    if (answers.C > answers.A && answers.C > answers.B) maxOption = 'C';
+    
+    if (maxOption === 'A') {
+        resultTitle.textContent = 'Cushion Moss! 🟢';
+        resultDesc.textContent = 'You love sleeping in, staying super cozy, and avoiding drama. You are soft, round, and bring peace to everyone around you!';
+    } else if (maxOption === 'B') {
+        resultTitle.textContent = 'Mood Moss! 🌿';
+        resultDesc.textContent = 'You are elegant, expressive, and love a little bit of drama (in a stylish way). You change with the weather but always look gorgeous!';
+    } else {
+        resultTitle.textContent = 'Spanish Moss! 🍃';
+        resultDesc.textContent = 'You are a wild, free spirit! You love climbing, hanging out in high places, and absorbing good vibes directly from the air!';
+    }
+    
+    resultContainer.style.display = 'block';
+}
+
+function resetQuiz() {
+    answers = { A: 0, B: 0, C: 0 };
+    currentStep = 1;
+    
+    // Hide result
+    document.getElementById('quizResult').style.display = 'none';
+    
+    // Reset steps
+    for (let i = 1; i <= 3; i++) {
+        document.getElementById(`step${i}`).classList.remove('active');
+    }
+    document.getElementById('step1').classList.add('active');
+}
+</script>
+
+
+</body></html>
